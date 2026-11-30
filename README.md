@@ -1,5 +1,6 @@
 # FitTrack-StepCounter
-Ứng dụng theo dõi đếm bước chân (FitTrack)
+Môn học: Đồ án thực tế công nghệ phần mềm.
+Đề tài: Ứng dụng theo dõi đếm bước chân (FitTrack)
 Danh sách thành viên nhóm
 
 STT	Họ và Tên	Mã số sinh viên	Tài khoản GitHub (ID)
