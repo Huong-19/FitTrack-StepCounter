@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="FitTrack.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:FitTrack"
+       Shell.TabBarBackgroundColor="White"
+       Shell.TabBarForegroundColor="#2ECC71">
+
+    <ShellContent Route="login"
+                  ContentTemplate="{DataTemplate local:LoginPage}" />
+    <ShellContent Route="AdminPage"
+                  Title="Admin"
+                  ContentTemplate="{DataTemplate local:AdminPage}" />
+
+    <TabBar Route="main">
+        <ShellContent Title="Trang chủ" ContentTemplate="{DataTemplate local:HomePage}" />
+        <ShellContent Title="Thống kê"  ContentTemplate="{DataTemplate local:StatsPage}" />
+        <ShellContent Title="Mục tiêu"  ContentTemplate="{DataTemplate local:GoalPage}" />
+        <ShellContent Title="Thành tích" ContentTemplate="{DataTemplate local:AchievementPage}" />
+        <ShellContent Title="Hồ sơ"     ContentTemplate="{DataTemplate local:ProfilePage}" />
+    </TabBar>
+</Shell>

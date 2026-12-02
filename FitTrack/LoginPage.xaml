@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FitTrack.LoginPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.NavBarIsVisible="False" BackgroundColor="White">
+    <VerticalStackLayout Padding="30" Spacing="14" VerticalOptions="Center">
+        <Label Text="FitTrack" FontSize="42" FontAttributes="Bold"
+               TextColor="#2ECC71" HorizontalOptions="Center" />
+        <Label Text="Theo dõi và phân tích chỉ số vận động"
+               HorizontalOptions="Center" TextColor="Gray" />
+
+        <Entry x:Name="txtEmail" Placeholder="Email hoặc số điện thoại" Keyboard="Email" />
+        <Entry x:Name="txtPass" Placeholder="Mật khẩu" IsPassword="True" />
+
+        <Button Text="Đăng nhập" BackgroundColor="#2ECC71" TextColor="White"
+                CornerRadius="12" Clicked="OnLogin" />
+
+        <Label Text="Quên mật khẩu?" TextColor="#2980B9" HorizontalOptions="Center">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnForgot" />
+            </Label.GestureRecognizers>
+        </Label>
+        <Label Text="Chưa có tài khoản? Đăng ký" TextColor="#2980B9" HorizontalOptions="Center">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnRegister" />
+            </Label.GestureRecognizers>
+        </Label>
+    </VerticalStackLayout>
+</ContentPage>

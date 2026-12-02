@@ -1,0 +1,37 @@
+<ContentPage x:Class="FitTrack.AchievementPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Thành tích" BackgroundColor="White">
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Border BackgroundColor="#FFF3E0" Padding="16" StrokeShape="RoundRectangle 16">
+            <Label x:Name="lblStreak" Text="🔥 Chuỗi 5 ngày đạt mục tiêu" FontSize="18" FontAttributes="Bold" />
+        </Border>
+
+        <Label Text="Huy hiệu" FontSize="18" FontAttributes="Bold" />
+        <CollectionView x:Name="cvBadge" HeightRequest="130">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="0,0,0,6" StrokeShape="RoundRectangle 12">
+                        <Label Text="{Binding .}" FontSize="15" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Text="Bảng xếp hạng bạn bè" FontSize="18" FontAttributes="Bold" />
+        <CollectionView x:Name="cvLeaderboard" HeightRequest="150">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="0,0,0,6" StrokeShape="RoundRectangle 10">
+                        <HorizontalStackLayout Spacing="12">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Steps, StringFormat='{0:N0} bước'}" TextColor="#2ECC71" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Chia sẻ thành tích" BackgroundColor="#3498DB" TextColor="White" Clicked="OnShareClicked" />
+    </VerticalStackLayout>
+</ContentPage>

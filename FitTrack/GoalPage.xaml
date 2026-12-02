@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FitTrack.GoalPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Mục tiêu"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Mục tiêu bước chân mỗi ngày" FontSize="22" FontAttributes="Bold" />
+            <Label x:Name="lblTarget" Text="8,000 bước" FontSize="32" FontAttributes="Bold" TextColor="#2ECC71" />
+            <Slider x:Name="sldSteps" Minimum="1000" Maximum="20000" Value="8000" ValueChanged="OnTargetChanged" />
+
+            <Label Text="Mục tiêu calo tiêu thụ (kcal/ngày)" FontSize="16" FontAttributes="Bold" />
+            <Entry x:Name="entTargetCal" Placeholder="Nhập mục tiêu calo (vd: 350)" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Switch x:Name="swReminder" IsToggled="True" OnColor="#2ECC71" />
+                <Label Text="Bật nhắc nhở vận động khi ngồi lâu" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Button Text="Lưu mục tiêu"
+                    BackgroundColor="#2ECC71"
+                    TextColor="White"
+                    Clicked="OnSaveGoal" />
+
+            <Button Text="Kiểm tra &amp; Gửi nhắc nhở vận động"
+                    BackgroundColor="#F39C12"
+                    TextColor="White"
+                    Clicked="OnTriggerReminder" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

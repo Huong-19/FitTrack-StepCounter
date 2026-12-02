@@ -1,0 +1,61 @@
+<ContentPage x:Class="FitTrack.StatsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Thống kê" BackgroundColor="White">
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="14">
+            <Label x:Name="lblChartTitle" Text="Thống kê vận động theo ngày" FontSize="22" FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button x:Name="btnDay" Text="Ngày" BackgroundColor="#2ECC71" TextColor="White" Clicked="OnDayClicked" />
+                <Button x:Name="btnWeek" Text="Tuần" BackgroundColor="#ECF0F1" TextColor="Black" Clicked="OnWeekClicked" />
+                <Button x:Name="btnMonth" Text="Tháng" BackgroundColor="#ECF0F1" TextColor="Black" Clicked="OnMonthClicked" />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border Grid.Row="0" Grid.Column="0" Padding="10" BackgroundColor="#F5F6FA" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout>
+                        <Label Text="Tổng bước" FontSize="12" TextColor="Gray" />
+                        <Label x:Name="lblTotalSteps" Text="0" FontSize="17" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Padding="10" BackgroundColor="#F5F6FA" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout>
+                        <Label Text="Quãng đường" FontSize="12" TextColor="Gray" />
+                        <Label x:Name="lblTotalDist" Text="0 km" FontSize="17" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Padding="10" BackgroundColor="#F5F6FA" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout>
+                        <Label Text="Calo" FontSize="12" TextColor="Gray" />
+                        <Label x:Name="lblTotalCal" Text="0 kcal" FontSize="17" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Padding="10" BackgroundColor="#F5F6FA" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout>
+                        <Label Text="Thời gian" FontSize="12" TextColor="Gray" />
+                        <Label x:Name="lblTotalTime" Text="0 phút" FontSize="17" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <HorizontalStackLayout x:Name="barBox" HeightRequest="180" Spacing="14" HorizontalOptions="Center" VerticalOptions="End" />
+
+            <Label Text="Lịch sử theo khung giờ" FontSize="17" FontAttributes="Bold" />
+            <CollectionView x:Name="cvHistory" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="0,0,0,6" BackgroundColor="#F8F9FA" StrokeShape="RoundRectangle 8">
+                            <HorizontalStackLayout Spacing="12">
+                                <Label Text="{Binding Time, StringFormat='{0:HH:mm}'}" FontAttributes="Bold" />
+                                <Label Text="{Binding Steps, StringFormat='{0:N0} bước'}" TextColor="#2ECC71" />
+                                <Label Text="{Binding DistanceKm, StringFormat='{0} km'}" />
+                                <Label Text="{Binding Calories, StringFormat='{0} kcal'}" TextColor="Gray" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

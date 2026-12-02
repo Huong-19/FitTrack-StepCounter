@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="FitTrack.ProfilePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Hồ sơ"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Hồ sơ cá nhân" FontSize="22" FontAttributes="Bold" />
+            <Entry Keyboard="Numeric" Placeholder="Chiều cao (cm)" x:Name="txtHeight"/>
+            <Entry Keyboard="Numeric" Placeholder="Cân nặng (kg)" x:Name="txtWeight"/>
+            <Entry Keyboard="Numeric" Placeholder="Tuổi" x:Name="txtAge"/>
+            <Picker Title="Giới tính" x:Name="pkGender">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Nam</x:String>
+                        <x:String>Nữ</x:String>
+                        <x:String>Khác</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Entry Keyboard="Numeric" Placeholder="Độ dài bước chân (m)" x:Name="txtStride"/>
+            <Button Text="Lưu" BackgroundColor="#2ECC71" TextColor="White" Clicked="OnSaveProfile" />
+            <Button Text="Xuất dữ liệu PDF/CSV" Clicked="OnExportData" />
+            <Button Text="Đăng xuất" BackgroundColor="#E74C3C" TextColor="White"
+                    Clicked="OnLogout" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

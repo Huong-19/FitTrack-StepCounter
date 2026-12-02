@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Project Path="FitTrack/FitTrack.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
