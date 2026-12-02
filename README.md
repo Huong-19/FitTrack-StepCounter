@@ -1,7 +1,7 @@
 # FitTrack-StepCounter
 Môn học: Đồ án thực tế công nghệ phần mềm.
 Đề tài: Ứng dụng theo dõi đếm bước chân (FitTrack)
-Danh sách thành viên nhóm
+##Danh sách thành viên nhóm
 | STT | Thành viên | Mã số sinh viên | Tài khoản GitHub (ID) |
 |---|---|
 | 1 | Nguyễn Trần Phương Huệ | 052306005343 | phwghuje  |
